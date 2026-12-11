@@ -1,6 +1,30 @@
 {
   "articles": [
     {
+      "id": "047",
+      "title": "The Deep-Sea Frontier: Why Earth's Last Unmapped Wilderness Matters More Than Mars",
+      "slug": "deep-sea-frontier-unmapped-wilderness",
+      "category": "Science",
+      "tags": [
+        "Science",
+        "Oceanography",
+        "Climate",
+        "Biodiversity",
+        "Exploration",
+        "Deep Sea"
+      ],
+      "featured": true,
+      "trending": true,
+      "date": "2026-12-11T14:30:00+07:00",
+      "author": "Putera Gani",
+      "readTime": "9 min",
+      "image": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=600&q=62&auto=format&fit=crop&h=375",
+      "imageLarge": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800&q=62&auto=format&fit=crop&h=500",
+      "excerpt": "We have sharper maps of Mars than of our own ocean floor. Beneath miles of dark water lies a living climate engine, strange biology, and an urgent choice.",
+      "content": "Humanity has mapped the surface of Mars down to the boulders, photographed the rings of Saturn, and placed telescopes a million miles from Earth. Yet more than two miles beneath the waves of our own planet lies a realm we have barely begun to see: the largest living space on Earth, still mostly unmapped and unobserved.",
+      "url": "articles/deep-sea-frontier-unmapped-wilderness/index.html"
+    },
+    {
       "id": "046",
       "title": "Designing for Mistakes: How Better Interfaces Help People Recover",
       "slug": "designing-for-mistakes-user-recovery",

@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Deep-Sea Frontier - Mining, Science &amp;… - Part 3</title>
+  <meta name="robots" content="index, follow" />
+<style>
+    :root {
+      --ink: #0f0f0f;
+      --paper: #fafaf8;
+      --accent: #c8973a;
+    }
+
+    .stewardship-panel {
+      background: linear-gradient(135deg, rgba(200,151,58,0.08), rgba(250,250,248,0.96));
+      border: 1px solid rgba(200,151,58,0.25);
+      border-radius: 14px;
+      margin: 2rem 0;
+      padding: 1.2rem;
+    }
+    @media (min-width: 640px) {
+      .stewardship-panel { padding: 1.45rem 1.7rem; }
+    }
+    .stewardship-label {
+      color: var(--accent);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.7rem;
+      text-transform: uppercase;
+    }
+    .stewardship-panel p {
+      color: var(--ink);
+      font-size: 0.95rem;
+      line-height: 1.72;
+      margin: 0 !important;
+    }
+
+    .stewardship-wheel {
+      border: 1px solid var(--rule, #e8e4de);
+      border-radius: 14px;
+      display: grid;
+      gap: 1px;
+      grid-template-columns: 1fr;
+      margin: 2rem 0;
+      overflow: hidden;
+      background: var(--rule, #e8e4de);
+    }
+    @media (min-width: 720px) {
+      .stewardship-wheel { grid-template-columns: repeat(4, 1fr); }
+    }
+    .stewardship-wheel-node {
+      background: #fff;
+      min-height: 132px;
+      padding: 1rem;
+    }
+    .stewardship-wheel-node strong {
+      align-items: center;
+      background: var(--ink);
+      border-radius: 50%;
+      color: var(--accent);
+      display: flex;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      height: 32px;
+      justify-content: center;
+      margin-bottom: 0.75rem;
+      width: 32px;
+    }
+    .stewardship-wheel-node h4 {
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin: 0 0 0.35rem;
+    }
+    .stewardship-wheel-node p {
+      color: var(--ink-muted, #6b6860);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      margin: 0 !important;
+    }
+
+    .frontier-memo {
+      background: var(--ink);
+      border-radius: 14px;
+      margin: 2rem 0;
+      padding: 1.35rem;
+    }
+    @media (min-width: 640px) {
+      .frontier-memo { padding: 1.55rem 1.8rem; }
+    }
+    .frontier-memo h3 {
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0 0 0.65rem;
+    }
+    .frontier-memo p {
+      color: rgba(255,255,255,0.78);
+      font-size: 0.93rem;
+      line-height: 1.7;
+      margin: 0 !important;
+    }
+
+    .frontier-checklist {
+      background: #fff;
+      border: 1px solid var(--rule, #e8e4de);
+      border-radius: 14px;
+      margin: 2rem 0;
+      padding: 1.15rem;
+    }
+    @media (min-width: 640px) {
+      .frontier-checklist { padding: 1.35rem 1.6rem; }
+    }
+    .frontier-checklist-title {
+      color: var(--ink-muted, #6b6860);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.9rem;
+      text-transform: uppercase;
+    }
+    .frontier-check {
+      border-top: 1px solid var(--rule, #e8e4de);
+      color: var(--ink);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      padding: 0.8rem 0;
+    }
+    .frontier-check:first-of-type { border-top: 0; }
+    .frontier-check span {
+      color: var(--accent);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-right: 0.55rem;
+    }
+  </style>
+
+
+<!-- Critical local styles: block first paint to prevent layout shifts -->
+<link rel="stylesheet" href="../../assets/css/tailwind.min.css" />
+<link rel="stylesheet" href="../../assets/css/style.css" />
+<!-- SEO-ENHANCEMENT:START -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-84HWYM68D2"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-84HWYM68D2');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=DM+Sans:wght@400;500;600&amp;family=DM+Mono:wght@500&amp;display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=DM+Sans:wght@400;500;600&amp;family=DM+Mono:wght@500&amp;display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=DM+Sans:wght@400;500;600&amp;family=DM+Mono:wght@500&amp;display=swap" /></noscript>
+<meta name="description" content="Across the Clarion-Clipperton Zone of the central Pacific—an abyssal plain roughly the size of the continental United States—trillions of mineral-rich…" />
+<meta name="author" content="Putera Buana Gani" />
+<link rel="canonical" href="https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/page-3" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/page-3" />
+<meta property="og:title" content="The Deep-Sea Frontier - Mining, Science &amp;… - Part 3" />
+<meta property="og:description" content="Across the Clarion-Clipperton Zone of the central Pacific—an abyssal plain roughly the size of the continental United States—trillions of mineral-rich…" />
+<meta property="og:image" content="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200&q=62&auto=format&fit=crop&h=500" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The Deep-Sea Frontier - Mining, Science &amp;… - Part 3" />
+<meta name="twitter:description" content="Across the Clarion-Clipperton Zone of the central Pacific—an abyssal plain roughly the size of the continental United States—trillions of mineral-rich…" />
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200&q=62&auto=format&fit=crop&h=500" />
+<meta property="article:published_time" content="2026-12-11T07:30:00.000Z" />
+<meta property="article:modified_time" content="2026-12-11T07:30:00.000Z" />
+<meta property="article:author" content="https://puteragani.com/about#putera-buana-gani" />
+<meta property="article:section" content="Science" />
+<meta property="article:tag" content="Science" />
+<meta property="article:tag" content="Oceanography" />
+<meta property="article:tag" content="Climate" />
+<meta property="article:tag" content="Biodiversity" />
+<meta property="article:tag" content="Exploration" />
+<meta property="article:tag" content="Deep Sea" />
+<link rel="prev" href="https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/page-2" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://puteragani.com/#organization",
+      "name": "Putera Gani",
+      "url": "https://puteragani.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://puteragani.com/assets/images/favicon.svg"
+      },
+      "founder": {
+        "@id": "https://puteragani.com/about#putera-buana-gani"
+      },
+      "sameAs": [
+        "https://www.instagram.com/puterabuana",
+        "https://www.linkedin.com/in/puterabuana/"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://puteragani.com/about#putera-buana-gani",
+      "name": "Putera Buana Gani",
+      "alternateName": "Putera Gani",
+      "url": "https://puteragani.com/about",
+      "worksFor": {
+        "@id": "https://puteragani.com/#organization"
+      },
+      "sameAs": [
+        "https://www.instagram.com/puterabuana",
+        "https://www.linkedin.com/in/puterabuana/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://puteragani.com/#website",
+      "url": "https://puteragani.com/",
+      "name": "Putera Gani",
+      "description": "Read independent, in-depth articles from Putera Gani about technology, design, culture, science, health, business, and ideas shaping the future.",
+      "publisher": {
+        "@id": "https://puteragani.com/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/page-3#article",
+      "headline": "The Deep-Sea Frontier - Mining, Science &… - Part 3",
+      "description": "Across the Clarion-Clipperton Zone of the central Pacific—an abyssal plain roughly the size of the continental United States—trillions of mineral-rich…",
+      "image": [
+        "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200&q=62&auto=format&fit=crop&h=500"
+      ],
+      "datePublished": "2026-12-11T07:30:00.000Z",
+      "dateModified": "2026-12-11T07:30:00.000Z",
+      "author": {
+        "@id": "https://puteragani.com/about#putera-buana-gani"
+      },
+      "publisher": {
+        "@id": "https://puteragani.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/page-3"
+      },
+      "isPartOf": {
+        "@id": "https://puteragani.com/#website"
+      },
+      "articleSection": "Science",
+      "keywords": "Science, Oceanography, Climate, Biodiversity, Exploration, Deep Sea",
+      "wordCount": 809,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/page-3",
+      "url": "https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/page-3",
+      "name": "The Deep-Sea Frontier - Mining, Science &… - Part 3",
+      "description": "Across the Clarion-Clipperton Zone of the central Pacific—an abyssal plain roughly the size of the continental United States—trillions of mineral-rich…",
+      "isPartOf": {
+        "@id": "https://puteragani.com/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200&q=62&auto=format&fit=crop&h=500"
+      },
+      "breadcrumb": {
+        "@id": "https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/page-3#breadcrumb"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://puteragani.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Science",
+          "item": "https://puteragani.com/science"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The Deep-Sea Frontier: Why Earth's Last Unmapped Wilderness Matters More Than Mars – Part 3",
+          "item": "https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/page-3"
+        }
+      ],
+      "@id": "https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/page-3#breadcrumb"
+    }
+  ]
+}
+</script>
+<!-- SEO-ENHANCEMENT:END -->
+<!-- Favicon -->
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+</head>
+<body>
+
+<!-- Reading Progress Bar -->
+<div id="reading-progress" style="position:fixed; top:0; left:0; height:2.5px; background:var(--accent); z-index:999; width:0%; transition:width 0.1s linear;"></div>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a class="flex items-center gap-3" style="text-decoration:none;" href="/">
+        <div class="pg-logo-mark">PG</div>
+        <span class="font-display font-semibold text-lg" style="color:var(--ink); letter-spacing:-0.02em;">Putera Gani</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7">
+        <a class="nav-link" style="text-decoration:none;" href="/">Home</a>
+        <a class="nav-link" style="text-decoration:none;" href="/technology">Technology</a>
+        <a class="nav-link" style="text-decoration:none;" href="/design">Design</a>
+        <a class="nav-link" style="text-decoration:none;" href="/culture">Culture</a>
+        <a class="nav-link" style="text-decoration:none;" href="/science">Science</a>
+      </nav>
+      <a class="btn-ghost" style="font-size:0.75rem; padding:0.45rem 1rem;" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        All Articles
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ARTICLE HEADER -->
+<div class="max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-6">
+  <div class="flex flex-wrap items-center gap-3 mb-8">
+    <a class="flex items-center gap-2 text-muted" style="font-size:0.8rem; text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='var(--ink)'" onmouseout="this.style.color='var(--ink-muted)'" href="/">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to Home
+    </a>
+    <span style="width:3px; height:3px; border-radius:50%; background:var(--rule);"></span>
+    <span class="category-badge">Science</span>
+  </div>
+
+  <h1 class="font-display mb-5 leading-tight animate-fade-up" style="font-size: clamp(1.8rem, 4vw, 2.75rem); font-weight:700; letter-spacing:-0.025em; color:var(--ink);">
+    The Deep-Sea Frontier - Mining, Science &amp; Stewardship
+  </h1>
+
+  <div class="flex flex-wrap items-center gap-4 mb-8 animate-fade-up delay-100" style="font-size:0.8125rem; color:var(--ink-muted);">
+    <div class="flex items-center gap-2">
+      <div style="width:32px; height:32px; border-radius:50%; background:var(--ink); color:var(--accent); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:0.75rem; font-weight:700;">P</div>
+      <span style="font-weight:500; color:var(--ink);">Putera Buana Gani</span>
+    </div>
+    <span style="width:3px; height:3px; border-radius:50%; background:var(--rule);"></span>
+    <span>December 11, 2026</span>
+    <span style="width:3px; height:3px; border-radius:50%; background:var(--rule);"></span>
+    <span>3 min read</span>
+    <span style="width:3px; height:3px; border-radius:50%; background:var(--rule);"></span>
+    <div class="flex items-center gap-2">
+      <span style="font-weight:500; color:var(--ink);">Page 3 of 3</span>
+      <div class="page-dots">
+        <div class="page-dot"></div>
+        <div class="page-dot"></div>
+        <div class="page-dot active"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO IMAGE -->
+<div class="max-w-5xl mx-auto px-4 sm:px-6 mb-12 animate-fade-up delay-200">
+  <div style="border-radius:16px; overflow:hidden; position:relative;">
+    <img class="article-header-img"
+         alt="Underwater marine ecosystem illuminated in blue ocean water"
+         loading="eager" width="1200" height="675" fetchpriority="high" src="https://images.unsplash.com/photo-1583212292454-1fe6229603b7?w=1200&amp;q=80&amp;h=675&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/photo-1583212292454-1fe6229603b7?w=320&amp;q=80&amp;h=180&amp;auto=format&amp;fit=crop 320w, https://images.unsplash.com/photo-1583212292454-1fe6229603b7?w=400&amp;q=80&amp;h=225&amp;auto=format&amp;fit=crop 400w, https://images.unsplash.com/photo-1583212292454-1fe6229603b7?w=480&amp;q=80&amp;h=270&amp;auto=format&amp;fit=crop 480w, https://images.unsplash.com/photo-1583212292454-1fe6229603b7?w=640&amp;q=80&amp;h=360&amp;auto=format&amp;fit=crop 640w, https://images.unsplash.com/photo-1583212292454-1fe6229603b7?w=768&amp;q=80&amp;h=432&amp;auto=format&amp;fit=crop 768w, https://images.unsplash.com/photo-1583212292454-1fe6229603b7?w=960&amp;q=80&amp;h=540&amp;auto=format&amp;fit=crop 960w, https://images.unsplash.com/photo-1583212292454-1fe6229603b7?w=1200&amp;q=80&amp;h=675&amp;auto=format&amp;fit=crop 1200w" sizes="(max-width: 768px) 100vw, 896px" />
+    <div style="position:absolute; bottom:0; left:0; right:0; height:120px; background:linear-gradient(to top, rgba(0,0,0,0.4), transparent);"></div>
+    <div style="position:absolute; bottom:16px; left:20px; font-size:0.7rem; color:rgba(255,255,255,0.6);">
+      Photo: Unsplash / Marine stewardship
+    </div>
+  </div>
+</div>
+
+<!-- ARTICLE CONTENT - PAGE 3 -->
+<div class="max-w-4xl mx-auto px-4 sm:px-6 pb-16">
+  <div class="flex flex-col lg:flex-row gap-12">
+
+    <div class="flex-1 min-w-0">
+      <div class="article-body">
+
+        <p>
+          Across the Clarion-Clipperton Zone of the central Pacific—an abyssal plain roughly the size of the continental United States—trillions of mineral-rich nodules sit loosely on the seabed. They contain nickel, cobalt, copper, and manganese: the metals powering electric vehicle batteries, wind turbines, and grid storage. Suddenly, Earth's least-understood ecosystem sits at the center of the energy transition.
+        </p>
+
+        <p>
+          Proponents of deep-sea mining argue that harvesting nodules from the ocean floor could reduce the social and ecological toll of open-pit mining in tropical rainforests. Marine scientists urge caution: scraping the seabed destroys slow-growing habitats, kicks up sediment plumes that can travel for kilometers in quiet currents, and introduces industrial noise into a world where animals depend on sound to navigate and survive.
+        </p>
+
+        <div class="stewardship-panel">
+          <div class="stewardship-label">The Core Tension</div>
+          <p>For the first time in modern history, humanity has a rare opportunity to decide the rules for a planetary commons <strong>before</strong> large-scale industrial extraction locks in irreversible damage.</p>
+        </div>
+
+        <h2>Why Sequence Matters More Than Speed</h2>
+
+        <p>
+          On land, civilization exploited first and measured the ecological consequences decades later. Forests were cleared before we understood watersheds. Fisheries were industrialized before we understood population collapse. The deep sea offers a rare second chance to reverse that order: map the terrain, measure the living baseline, and establish enforceable international rules before heavy machinery touches the seafloor.
+        </p>
+
+        <p>
+          At the same time, battery chemistry itself is not standing still. Lithium iron phosphate batteries, sodium-ion alternatives, and closed-loop mineral recycling are steadily reducing reliance on cobalt and nickel. That technological shift weakens the claim that humanity has no choice but to rush into abyssal extraction before basic science is complete.
+        </p>
+
+        <div class="stewardship-wheel">
+          <div class="stewardship-wheel-node">
+            <strong>01</strong>
+            <h4>Map</h4>
+            <p>Complete high-resolution sonar bathymetry so seabed geology and hazards are visible to all nations.</p>
+          </div>
+          <div class="stewardship-wheel-node">
+            <strong>02</strong>
+            <h4>Measure</h4>
+            <p>Deploy autonomous sensors and eDNA sampling to document biodiversity and carbon flows at depth.</p>
+          </div>
+          <div class="stewardship-wheel-node">
+            <strong>03</strong>
+            <h4>Govern</h4>
+            <p>Strengthen high-seas treaties and transparent science-led thresholds before commercial permits.</p>
+          </div>
+          <div class="stewardship-wheel-node">
+            <strong>04</strong>
+            <h4>Protect</h4>
+            <p>Designate connected networks of marine sanctuaries across vents, seamounts, and abyssal plains.</p>
+          </div>
+        </div>
+
+        <h2>The Quiet Value of Deep-Sea Discovery</h2>
+
+        <p>
+          Beyond minerals, the deep ocean holds scientific value that extraction could erase before we even recognize it. Enzymes from heat-tolerant deep-sea microbes already support biotechnology and genetic diagnostics. Novel marine compounds are being studied for antibiotics, anti-inflammatory drugs, and resilient biomaterials. And submarine cables resting quietly on the ocean floor carry more than 95% of intercontinental internet traffic, linking global finance, science, and daily communication.
+        </p>
+
+        <p>
+          In other words, the deep sea is not a remote wilderness separate from modern life. It is the foundation beneath our climate, our data infrastructure, and our biological heritage.
+        </p>
+
+        <div class="frontier-memo">
+          <h3>The quiet test of planetary maturity</h3>
+          <p>Can a technological civilization resist exploiting a frontier simply because it has built the machines to reach it? How humanity treats the deep ocean over the next decade will answer that question long before we ever build a permanent base on Mars.</p>
+        </div>
+
+        <h2>What Exploration Looks Like Next</h2>
+
+        <p>
+          The next generation of ocean exploration will look less like heroic one-off voyages and more like persistent, low-impact observation. Swarms of quiet autonomous underwater vehicles, optical seabed landers, environmental DNA samplers, and AI-assisted sonar mapping are bringing down the cost of discovery while leaving fragile ecosystems undisturbed.
+        </p>
+
+        <p>
+          Paired with the UN High Seas Treaty—which finally creates a legal framework for establishing marine protected areas in international waters—these tools give science a fighting chance to know the ocean before industry reshapes it.
+        </p>
+
+        <div class="frontier-checklist">
+          <div class="frontier-checklist-title">Questions Worth Asking About Earth's Last Frontier</div>
+          <div class="frontier-check"><span>01</span> What baseline biodiversity data should be mandatory before any seabed activity is considered?</div>
+          <div class="frontier-check"><span>02</span> How can recycling and new battery chemistries reduce pressure on fragile deep-sea habitats?</div>
+          <div class="frontier-check"><span>03</span> Why do space exploration budgets routinely dwarf funding for mapping our own life-supporting oceans?</div>
+          <div class="frontier-check"><span>04</span> How do we share both scientific discovery and stewardship fairly across a global commons?</div>
+        </div>
+
+        <p>
+          Looking upward at Mars expands our imagination. Looking downward into the abyss protects our home. Earth's last unmapped wilderness is not waiting to be conquered—it is waiting to be understood, while there is still time to keep it intact.
+        </p>
+
+      </div>
+
+      <!-- Final Pagination - End of Article -->
+      <div class="flex items-center justify-between mt-12 pt-8" style="border-top: 1px solid var(--rule);">
+        <a class="btn-ghost" href="/articles/deep-sea-frontier-unmapped-wilderness/page-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Previous Page
+        </a>
+
+        <div class="flex items-center gap-4">
+          <div class="page-dots">
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot active"></div>
+          </div>
+          <!-- End of article - back to home -->
+          <a class="btn-accent" href="/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Back to Homepage
+          </a>
+        </div>
+      </div>
+
+      <!-- Completion Banner -->
+      <div class="mt-10 rounded-2xl p-7 text-center" style="background: linear-gradient(135deg, #1a1510 0%, #0f0f0f 100%); border: 1px solid #2a2520;">
+        <div class="text-accent font-mono text-xs font-medium mb-3 tracking-widest uppercase">Article Complete</div>
+        <h3 class="font-display text-white text-xl font-semibold mb-2">Thanks for reading</h3>
+        <p style="color:rgba(255,255,255,0.5); font-size:0.875rem; margin-bottom:1.5rem;">
+          Enjoyed this piece? Subscribe for one curated story delivered to your inbox each week.
+        </p>
+        <div class="flex gap-3 max-w-sm mx-auto">
+          <input type="email" placeholder="your@email.com"
+                 style="flex:1; padding:0.6rem 1rem; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); border-radius:8px; color:#fff; font-size:0.8125rem; outline:none; font-family:'DM Sans',sans-serif;"
+                 aria-label="Email address" />
+          <button class="btn-accent" style="white-space:nowrap;">Subscribe</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="hidden lg:block w-64 flex-shrink-0">
+      <div class="sticky" style="top:80px;">
+        <div class="rounded-2xl p-5 mb-5" style="background:#fff; border:1px solid var(--rule);">
+          <div class="text-muted font-mono" style="font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.75rem;">Article Pages</div>
+          <div style="display:flex; flex-direction:column; gap:0.5rem;">
+            <a style="display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; text-decoration:none;" onmouseover="this.style.background='var(--paper-warm)'" onmouseout="this.style.background='transparent'" href="/articles/deep-sea-frontier-unmapped-wilderness/">
+              <span style="font-family:'DM Mono',monospace; font-size:0.7rem; color:var(--ink-muted); font-weight:600;">01</span>
+              <span style="font-size:0.8rem; color:var(--ink-muted);">The Unmapped Abyss</span>
+            </a>
+            <a style="display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; text-decoration:none;" onmouseover="this.style.background='var(--paper-warm)'" onmouseout="this.style.background='transparent'" href="/articles/deep-sea-frontier-unmapped-wilderness/page-2">
+              <span style="font-family:'DM Mono',monospace; font-size:0.7rem; color:var(--ink-muted); font-weight:600;">02</span>
+              <span style="font-size:0.8rem; color:var(--ink-muted);">Life Without Sunlight</span>
+            </a>
+            <a style="display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; background:var(--accent-pale); border:1px solid rgba(200,151,58,0.25); text-decoration:none;" href="/articles/deep-sea-frontier-unmapped-wilderness/page-3">
+              <span style="font-family:'DM Mono',monospace; font-size:0.7rem; color:var(--accent); font-weight:600;">03</span>
+              <span style="font-size:0.8rem; font-weight:500; color:var(--ink);">Mining &amp; Stewardship</span>
+            </a>
+          </div>
+        </div>
+        <div class="rounded-2xl p-5" style="background:#fff; border:1px solid var(--rule);">
+          <div class="text-muted font-mono" style="font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.75rem;">Share</div>
+          <div style="display:flex; gap:8px;">
+            <a href="#" onclick="window.open('https://twitter.com/intent/tweet?url='+encodeURIComponent(window.location.href),'_blank'); return false;" class="social-btn" style="background:var(--paper-warm); border-color:var(--rule);" aria-label="Share on Twitter">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:14px; height:14px; color:var(--ink-soft);"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" onclick="window.open('https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(window.location.href),'_blank'); return false;" class="social-btn" style="background:var(--paper-warm); border-color:var(--rule);" aria-label="Share on LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:14px; height:14px; color:var(--ink-soft);"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- RELATED ARTICLES - dynamic from articles.json -->
+<div style="background: var(--paper-warm); border-top: 1px solid var(--rule);">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-14">
+    <div class="section-label mb-8">Related Articles</div>
+    <div
+      id="related-articles"
+      class="grid sm:grid-cols-3 gap-5"
+      data-current-slug="deep-sea-frontier-unmapped-wilderness"
+    >
+<!-- SEO-RELATED-LINKS:START -->
+<a class="related-static-link" href="/articles/memory-illusion-reconstructing-the-past/"><span>Science</span><strong>The Memory Illusion: Why Your Brain Rewrites the Past Every Time You Remember</strong></a>
+<a class="related-static-link" href="/articles/crispr-gene-editing-next-generation/"><span>Science</span><strong>CRISPR 2.0: The Next Generation of Gene Editing That Could Cure Inherited Disease</strong></a>
+<a class="related-static-link" href="/articles/dark-matter-universe-explained/"><span>Science</span><strong>The Dark Matter Problem: What 95% of the Universe Is Made Of (And Why We Can't See It)</strong></a>
+<!-- SEO-RELATED-LINKS:END -->
+</div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer-bg">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <hr class="footer-divider mb-6" />
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a class="flex items-center gap-3" style="text-decoration:none;" href="/">
+        <div class="pg-logo-mark" style="background:rgba(200,151,58,0.12); border:1px solid rgba(200,151,58,0.3); color:var(--accent); width:32px; height:32px; font-size:0.8rem;">PG</div>
+        <span class="footer-logo-text" style="font-size:1.1rem;">Putera Gani</span>
+      </a>
+      <p style="color:rgba(255,255,255,0.3); font-size:0.75rem;">&copy; 2026 Putera Gani. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/related.js"></script>
+</body>
+</html>

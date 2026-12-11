@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Meta Tags -->
+  <title>The Deep-Sea Frontier | Putera Gani</title>
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <!-- Compiled Tailwind CSS -->
+  <!-- Custom Styles -->
+
+<style>
+    :root {
+      --ink: #0f0f0f;
+      --paper: #fafaf8;
+      --accent: #c8973a;
+    }
+
+    .abyss-thesis-card {
+      background: linear-gradient(135deg, rgba(200,151,58,0.08), rgba(255,255,255,0.65));
+      border: 1px solid rgba(200,151,58,0.26);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      margin: 1.9rem 0;
+      padding: 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .abyss-thesis-card { padding: 1.4rem 1.65rem; }
+    }
+    .abyss-thesis-card .abyss-kicker {
+      color: var(--accent);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.55rem;
+      text-transform: uppercase;
+    }
+    .abyss-thesis-card p {
+      color: var(--ink);
+      font-size: 0.95rem;
+      line-height: 1.72;
+      margin: 0 !important;
+    }
+
+    .abyss-metric-strip {
+      border: 1px solid var(--rule, #e8e4de);
+      border-radius: 12px;
+      display: grid;
+      gap: 1px;
+      grid-template-columns: 1fr;
+      margin: 2.1rem 0;
+      overflow: hidden;
+      background: var(--rule, #e8e4de);
+    }
+    @media (min-width: 520px) {
+      .abyss-metric-strip { grid-template-columns: repeat(3, 1fr); }
+    }
+    .abyss-metric {
+      background: var(--paper);
+      padding: 1.1rem 0.9rem;
+      text-align: center;
+    }
+    .abyss-metric strong {
+      color: var(--ink);
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      letter-spacing: 0;
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+    .abyss-metric span {
+      color: var(--ink-muted, #6b6860);
+      display: block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+      line-height: 1.45;
+    }
+
+    .depth-zone-list {
+      background: #fff;
+      border: 1px solid var(--rule, #e8e4de);
+      border-radius: 14px;
+      margin: 2rem 0;
+      padding: 1.1rem;
+    }
+    @media (min-width: 640px) {
+      .depth-zone-list { padding: 1.35rem 1.55rem; }
+    }
+    .depth-zone-title {
+      color: var(--ink-muted, #6b6860);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.9rem;
+      text-transform: uppercase;
+    }
+    .depth-zone-step {
+      border-top: 1px solid var(--rule, #e8e4de);
+      display: flex;
+      gap: 0.9rem;
+      padding: 1rem 0 0.9rem;
+    }
+    .depth-zone-step:first-of-type { border-top: 0; padding-top: 0; }
+    .depth-zone-number {
+      align-items: center;
+      background: rgba(200,151,58,0.1);
+      border: 1px solid rgba(200,151,58,0.25);
+      border-radius: 8px;
+      color: var(--accent);
+      display: flex;
+      flex-shrink: 0;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      height: 34px;
+      justify-content: center;
+      width: 34px;
+    }
+    .depth-zone-copy h4 {
+      color: var(--ink);
+      font-size: 0.93rem;
+      font-weight: 650;
+      margin: 0 0 0.28rem;
+    }
+    .depth-zone-copy p {
+      color: var(--ink-muted, #6b6860);
+      font-size: 0.86rem;
+      line-height: 1.65;
+      margin: 0 !important;
+    }
+
+    .abyss-pullquote {
+      border-bottom: 2px solid var(--ink);
+      border-top: 2px solid var(--ink);
+      margin: 2rem 0;
+      padding: 1.25rem 0;
+      text-align: center;
+    }
+    .abyss-pullquote p {
+      color: var(--ink);
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.05rem, 4vw, 1.45rem);
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0 !important;
+    }
+
+    .abyss-transition-note {
+      background: var(--ink);
+      border-radius: 14px;
+      margin: 2rem 0;
+      overflow: hidden;
+      padding: 1.25rem;
+      position: relative;
+    }
+    @media (min-width: 640px) {
+      .abyss-transition-note { padding: 1.45rem 1.7rem; }
+    }
+    .abyss-transition-note::before {
+      background: rgba(200,151,58,0.1);
+      border-radius: 999px;
+      content: '';
+      height: 130px;
+      position: absolute;
+      right: -55px;
+      top: -55px;
+      width: 130px;
+    }
+    .abyss-transition-note .abyss-note-label {
+      color: var(--accent);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.65rem;
+      position: relative;
+      text-transform: uppercase;
+    }
+    .abyss-transition-note p {
+      color: rgba(255,255,255,0.82);
+      font-size: 0.94rem;
+      line-height: 1.72;
+      margin: 0 !important;
+      position: relative;
+    }
+    .abyss-transition-note strong { color: #fff !important; }
+  </style>
+
+
+<!-- Critical local styles: block first paint to prevent layout shifts -->
+<link rel="stylesheet" href="../../assets/css/tailwind.min.css" />
+<link rel="stylesheet" href="../../assets/css/style.css" />
+<!-- SEO-ENHANCEMENT:START -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-84HWYM68D2"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-84HWYM68D2');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=DM+Sans:wght@400;500;600&amp;family=DM+Mono:wght@500&amp;display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=DM+Sans:wght@400;500;600&amp;family=DM+Mono:wght@500&amp;display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=DM+Sans:wght@400;500;600&amp;family=DM+Mono:wght@500&amp;display=swap" /></noscript>
+<meta name="description" content="We have sharper maps of Mars than of our own ocean floor. Beneath miles of dark water lies a living climate engine, strange biology, and an urgent choice." />
+<meta name="author" content="Putera Buana Gani" />
+<link rel="canonical" href="https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/" />
+<meta property="og:title" content="The Deep-Sea Frontier | Putera Gani" />
+<meta property="og:description" content="We have sharper maps of Mars than of our own ocean floor. Beneath miles of dark water lies a living climate engine, strange biology, and an urgent choice." />
+<meta property="og:image" content="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200&q=62&auto=format&fit=crop&h=500" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The Deep-Sea Frontier | Putera Gani" />
+<meta name="twitter:description" content="We have sharper maps of Mars than of our own ocean floor. Beneath miles of dark water lies a living climate engine, strange biology, and an urgent choice." />
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200&q=62&auto=format&fit=crop&h=500" />
+<meta property="article:published_time" content="2026-12-11T07:30:00.000Z" />
+<meta property="article:modified_time" content="2026-12-11T07:30:00.000Z" />
+<meta property="article:author" content="https://puteragani.com/about#putera-buana-gani" />
+<meta property="article:section" content="Science" />
+<meta property="article:tag" content="Science" />
+<meta property="article:tag" content="Oceanography" />
+<meta property="article:tag" content="Climate" />
+<meta property="article:tag" content="Biodiversity" />
+<meta property="article:tag" content="Exploration" />
+<meta property="article:tag" content="Deep Sea" />
+<link rel="next" href="https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/page-2" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://puteragani.com/#organization",
+      "name": "Putera Gani",
+      "url": "https://puteragani.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://puteragani.com/assets/images/favicon.svg"
+      },
+      "founder": {
+        "@id": "https://puteragani.com/about#putera-buana-gani"
+      },
+      "sameAs": [
+        "https://www.instagram.com/puterabuana",
+        "https://www.linkedin.com/in/puterabuana/"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://puteragani.com/about#putera-buana-gani",
+      "name": "Putera Buana Gani",
+      "alternateName": "Putera Gani",
+      "url": "https://puteragani.com/about",
+      "worksFor": {
+        "@id": "https://puteragani.com/#organization"
+      },
+      "sameAs": [
+        "https://www.instagram.com/puterabuana",
+        "https://www.linkedin.com/in/puterabuana/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://puteragani.com/#website",
+      "url": "https://puteragani.com/",
+      "name": "Putera Gani",
+      "description": "Read independent, in-depth articles from Putera Gani about technology, design, culture, science, health, business, and ideas shaping the future.",
+      "publisher": {
+        "@id": "https://puteragani.com/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/#article",
+      "headline": "The Deep-Sea Frontier: Why Earth's Last Unmapped Wilderness Matters More Than Mars",
+      "description": "We have sharper maps of Mars than of our own ocean floor. Beneath miles of dark water lies a living climate engine, strange biology, and an urgent choice.",
+      "image": [
+        "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200&q=62&auto=format&fit=crop&h=500"
+      ],
+      "datePublished": "2026-12-11T07:30:00.000Z",
+      "dateModified": "2026-12-11T07:30:00.000Z",
+      "author": {
+        "@id": "https://puteragani.com/about#putera-buana-gani"
+      },
+      "publisher": {
+        "@id": "https://puteragani.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/"
+      },
+      "isPartOf": {
+        "@id": "https://puteragani.com/#website"
+      },
+      "articleSection": "Science",
+      "keywords": "Science, Oceanography, Climate, Biodiversity, Exploration, Deep Sea",
+      "wordCount": 799,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/",
+      "url": "https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/",
+      "name": "The Deep-Sea Frontier | Putera Gani",
+      "description": "We have sharper maps of Mars than of our own ocean floor. Beneath miles of dark water lies a living climate engine, strange biology, and an urgent choice.",
+      "isPartOf": {
+        "@id": "https://puteragani.com/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200&q=62&auto=format&fit=crop&h=500"
+      },
+      "breadcrumb": {
+        "@id": "https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/#breadcrumb"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://puteragani.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Science",
+          "item": "https://puteragani.com/science"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The Deep-Sea Frontier: Why Earth's Last Unmapped Wilderness Matters More Than Mars",
+          "item": "https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/"
+        }
+      ],
+      "@id": "https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/#breadcrumb"
+    }
+  ]
+}
+</script>
+<!-- SEO-ENHANCEMENT:END -->
+<!-- Favicon -->
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+</head>
+<body>
+
+<!-- Reading Progress Bar -->
+<div id="reading-progress" style="position:fixed; top:0; left:0; height:2.5px; background:var(--accent); z-index:999; width:0%; transition:width 0.1s linear;"></div>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a class="flex items-center gap-3" style="text-decoration:none;" href="/">
+        <div class="pg-logo-mark">PG</div>
+        <span class="font-display font-semibold text-lg" style="color:var(--ink); letter-spacing:-0.02em;">Putera Gani</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7">
+        <a class="nav-link" style="text-decoration:none;" href="/">Home</a>
+        <a class="nav-link" style="text-decoration:none;" href="/technology">Technology</a>
+        <a class="nav-link" style="text-decoration:none;" href="/design">Design</a>
+        <a class="nav-link" style="text-decoration:none;" href="/culture">Culture</a>
+        <a class="nav-link" style="text-decoration:none;" href="/science">Science</a>
+      </nav>
+      <a class="btn-ghost" style="font-size:0.75rem; padding:0.45rem 1rem;" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        All Articles
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ARTICLE HEADER -->
+<div class="max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-6">
+  <div class="flex flex-wrap items-center gap-3 mb-8">
+    <a class="flex items-center gap-2 text-muted" style="font-size:0.8rem; text-decoration:none; transition: color 0.2s;" onmouseover="this.style.color='var(--ink)'" onmouseout="this.style.color='var(--ink-muted)'" href="/">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to Home
+    </a>
+    <span style="width:3px; height:3px; border-radius:50%; background:var(--rule);"></span>
+    <span class="category-badge">Science</span>
+  </div>
+
+  <h1 class="font-display mb-5 leading-tight animate-fade-up" style="font-size: clamp(1.8rem, 4vw, 2.75rem); font-weight:700; letter-spacing:-0.025em; color:var(--ink);">
+    The Deep-Sea Frontier: Why Earth's Last Unmapped Wilderness Matters More Than Mars
+  </h1>
+
+  <div class="flex flex-wrap items-center gap-4 mb-8 animate-fade-up delay-100" style="font-size:0.8125rem; color:var(--ink-muted);">
+    <div class="flex items-center gap-2">
+      <div style="width:32px; height:32px; border-radius:50%; background:var(--ink); color:var(--accent); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:0.75rem; font-weight:700;">P</div>
+      <span style="font-weight:500; color:var(--ink);">Putera Buana Gani</span>
+    </div>
+    <span style="width:3px; height:3px; border-radius:50%; background:var(--rule);"></span>
+    <span>December 11, 2026</span>
+    <span style="width:3px; height:3px; border-radius:50%; background:var(--rule);"></span>
+    <span>9 min read</span>
+    <span style="width:3px; height:3px; border-radius:50%; background:var(--rule);"></span>
+    <div class="flex items-center gap-2">
+      <span style="font-weight:500; color:var(--ink);">Page 1 of 3</span>
+      <div class="page-dots">
+        <div class="page-dot active"></div>
+        <div class="page-dot"></div>
+        <div class="page-dot"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO IMAGE -->
+<div class="max-w-5xl mx-auto px-4 sm:px-6 mb-12 animate-fade-up delay-200">
+  <div style="border-radius:16px; overflow:hidden; position:relative;">
+    <img class="article-header-img"
+         alt="Deep blue ocean waves stretching across the open sea"
+         loading="eager" width="1200" height="675" fetchpriority="high" src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200&amp;q=80&amp;h=675&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=320&amp;q=80&amp;h=180&amp;auto=format&amp;fit=crop 320w, https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=400&amp;q=80&amp;h=225&amp;auto=format&amp;fit=crop 400w, https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=480&amp;q=80&amp;h=270&amp;auto=format&amp;fit=crop 480w, https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=640&amp;q=80&amp;h=360&amp;auto=format&amp;fit=crop 640w, https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=768&amp;q=80&amp;h=432&amp;auto=format&amp;fit=crop 768w, https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=960&amp;q=80&amp;h=540&amp;auto=format&amp;fit=crop 960w, https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200&amp;q=80&amp;h=675&amp;auto=format&amp;fit=crop 1200w" sizes="(max-width: 768px) 100vw, 896px" />
+    <div style="position:absolute; bottom:0; left:0; right:0; height:120px; background:linear-gradient(to top, rgba(0,0,0,0.4), transparent);"></div>
+    <div style="position:absolute; bottom:16px; left:20px; font-size:0.7rem; color:rgba(255,255,255,0.6);">
+      Photo: Unsplash / Deep ocean expanse
+    </div>
+  </div>
+</div>
+
+<!-- ARTICLE CONTENT - PAGE 1 -->
+<div class="max-w-4xl mx-auto px-4 sm:px-6 pb-16">
+  <div class="flex flex-col lg:flex-row gap-12">
+
+    <!-- Article Body -->
+    <div class="flex-1 min-w-0">
+      <div class="article-body">
+
+        <p>
+          Humanity has mapped the surface of Mars down to the boulders, photographed the rings of Saturn, and placed telescopes a million miles from Earth. Yet more than two miles beneath the waves of our own planet lies a realm we have barely begun to see: <strong>the largest living space on Earth, still mostly unmapped and unobserved.</strong>
+        </p>
+
+        <p>
+          It is a strange inversion of human curiosity. Space invites us upward with clear skies and radio signals that travel unimpeded across millions of kilometers of vacuum. The deep ocean pushes back. Sunlight dies within the first few hundred meters. Radio waves fade almost instantly in saltwater. Pressure climbs relentlessly until every square centimeter bears hundreds of times the weight of the atmosphere above.
+        </p>
+
+        <div class="abyss-thesis-card">
+          <div class="abyss-kicker">The Scientific Blind Spot</div>
+          <p>We often imagine Earth as an already discovered world, leaving only the cosmos as a true frontier. In reality, <strong>more than 95% of Earth's habitable volume is ocean</strong>, and most of its deepest ecosystems remain a scientific mystery.</p>
+        </div>
+
+        <h2>Why Mars Is Easier to Map Than the Seafloor</h2>
+
+        <p>
+          The reason we possess sharper global maps of the Moon and Mars than of our own ocean floor is simple physics. Orbiting spacecraft can scan Mars using radar and optical cameras because its thin atmosphere lets electromagnetic waves pass through with little distortion. Water is far less forgiving. Saltwater absorbs light and blocks radar within meters.
+        </p>
+
+        <p>
+          To map the ocean floor with precision, researchers cannot rely on satellites alone. Satellites can infer large underwater mountains by measuring tiny gravitational bumps on the sea surface, but fine detail requires ships and autonomous vehicles sweeping acoustic sonar beams back and forth across millions of square kilometers of seabed. It is slow, expensive work—closer to mowing a continent-sized lawn in pitch darkness than taking a photograph from orbit.
+        </p>
+
+        <div class="abyss-metric-strip">
+          <div class="abyss-metric">
+            <strong>71%</strong>
+            <span>Of Earth's surface covered by ocean</span>
+          </div>
+          <div class="abyss-metric">
+            <strong>~26%</strong>
+            <span>Of the global seafloor mapped in high resolution</span>
+          </div>
+          <div class="abyss-metric">
+            <strong>3,700m</strong>
+            <span>Average ocean depth beneath the surface</span>
+          </div>
+        </div>
+
+        <h2>A Vertical World Built in Layers</h2>
+
+        <p>
+          Most people experience the ocean as a horizontal surface: a shoreline, a shipping lane, a blue horizon from an airplane window. Scientists see it vertically. Every few hundred meters downward, temperature, light, chemistry, and pressure reorganize what life is possible and how energy moves through the planet.
+        </p>
+
+        <p>
+          Beneath the sunlit coastal shelves that dominate our postcards lies a vast water column plunging into perpetual night. Mountain ranges longer than the Andes snake along mid-ocean ridges. Canyons deeper than Mount Everest is tall carve into subduction zones. What looks empty from above is, in truth, an intricate geological and biological architecture.
+        </p>
+
+        <div class="abyss-pullquote">
+          <p>"We named our planet Earth, yet most of its living history unfolds in cold, dark water miles below the reach of the sun."</p>
+        </div>
+
+        <h2>Mapping the Ocean's Four Realms</h2>
+
+        <p>
+          To understand why deep-sea science matters so urgently, it helps to trace the vertical layers that separate the sunlit world we know from the abyssal plains and trenches far below.
+        </p>
+
+        <div class="depth-zone-list">
+          <div class="depth-zone-title">Layers of the Living Ocean</div>
+          <div class="depth-zone-step">
+            <div class="depth-zone-number">01</div>
+            <div class="depth-zone-copy">
+              <h4>The Sunlit Zone (0–200 meters)</h4>
+              <p>Home to phytoplankton, coral reefs, and most commercial fisheries. Photosynthesis here generates roughly half of the oxygen Earth's biosphere breathes.</p>
+            </div>
+          </div>
+          <div class="depth-zone-step">
+            <div class="depth-zone-number">02</div>
+            <div class="depth-zone-copy">
+              <h4>The Twilight Zone (200–1,000 meters)</h4>
+              <p>Faint blue light fades into darkness. Every evening, billions of fish, squid, and crustaceans rise toward the surface to feed in the largest daily migration on Earth.</p>
+            </div>
+          </div>
+          <div class="depth-zone-step">
+            <div class="depth-zone-number">03</div>
+            <div class="depth-zone-copy">
+              <h4>The Midnight Zone (1,000–4,000 meters)</h4>
+              <p>Complete darkness and near-freezing water. Bioluminescence replaces sunlight as the primary language of hunting, camouflage, and communication.</p>
+            </div>
+          </div>
+          <div class="depth-zone-step">
+            <div class="depth-zone-number">04</div>
+            <div class="depth-zone-copy">
+              <h4>The Abyssal &amp; Hadal Realms (4,000–11,000 meters)</h4>
+              <p>Crushing pressures, vast mud plains, hydrothermal vents, and deep tectonic trenches hosting organisms found nowhere else on the planet.</p>
+            </div>
+          </div>
+        </div>
+
+        <p>
+          Every expedition into these lower zones still returns with species science has never formally named. On land, discovering a new large vertebrate is headline news. Two miles underwater, researchers routinely encounter unfamiliar corals, gelatinous predators, and microbial communities in a single dive.
+        </p>
+
+        <div class="abyss-transition-note">
+          <div class="abyss-note-label">Coming Next</div>
+          <p>On Page 2, we descend into the biology and physics of the deep: how entire ecosystems thrive without sunlight, and why this hidden realm quietly stabilizes Earth's climate.</p>
+        </div>
+
+      </div>
+
+      <!-- Pagination Buttons -->
+      <div class="flex items-center justify-between mt-12 pt-8" style="border-top: 1px solid var(--rule);">
+        <div><!-- No previous on page 1 --></div>
+
+        <div class="flex items-center gap-4">
+          <div class="page-dots">
+            <div class="page-dot active"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+          </div>
+          <a class="btn-primary" href="/articles/deep-sea-frontier-unmapped-wilderness/page-2">
+            Continue to Page 2
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Sticky Sidebar -->
+    <aside class="hidden lg:block w-64 flex-shrink-0">
+      <div class="sticky" style="top: 80px;">
+        <!-- Article Info -->
+        <div class="rounded-2xl p-5 mb-5" style="background:#fff; border:1px solid var(--rule);">
+          <div class="text-muted font-mono" style="font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.75rem;">Article Pages</div>
+          <div style="display:flex; flex-direction:column; gap:0.5rem;">
+            <a style="display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; background:var(--accent-pale); border:1px solid rgba(200,151,58,0.25); text-decoration:none;" href="/articles/deep-sea-frontier-unmapped-wilderness/">
+              <span style="font-family:'DM Mono',monospace; font-size:0.7rem; color:var(--accent); font-weight:600;">01</span>
+              <span style="font-size:0.8rem; font-weight:500; color:var(--ink);">The Unmapped Abyss</span>
+            </a>
+            <a style="display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; text-decoration:none;" onmouseover="this.style.background='var(--paper-warm)'" onmouseout="this.style.background='transparent'" href="/articles/deep-sea-frontier-unmapped-wilderness/page-2">
+              <span style="font-family:'DM Mono',monospace; font-size:0.7rem; color:var(--ink-muted); font-weight:600;">02</span>
+              <span style="font-size:0.8rem; color:var(--ink-muted);">Life Without Sunlight</span>
+            </a>
+            <a style="display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; text-decoration:none;" onmouseover="this.style.background='var(--paper-warm)'" onmouseout="this.style.background='transparent'" href="/articles/deep-sea-frontier-unmapped-wilderness/page-3">
+              <span style="font-family:'DM Mono',monospace; font-size:0.7rem; color:var(--ink-muted); font-weight:600;">03</span>
+              <span style="font-size:0.8rem; color:var(--ink-muted);">Mining &amp; Stewardship</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Share -->
+        <div class="rounded-2xl p-5" style="background:#fff; border:1px solid var(--rule);">
+          <div class="text-muted font-mono" style="font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.75rem;">Share</div>
+          <div style="display:flex; gap:8px;">
+            <a href="#" onclick="window.open('https://twitter.com/intent/tweet?url='+encodeURIComponent(window.location.href),'_blank'); return false;" class="social-btn" style="background:var(--paper-warm); border-color:var(--rule);" aria-label="Share on Twitter">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:14px; height:14px; color:var(--ink-soft);"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" onclick="window.open('https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(window.location.href),'_blank'); return false;" class="social-btn" style="background:var(--paper-warm); border-color:var(--rule);" aria-label="Share on LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:14px; height:14px; color:var(--ink-soft);"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- RELATED ARTICLES - dynamic from articles.json -->
+<div style="background: var(--paper-warm); border-top: 1px solid var(--rule);">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-14">
+    <div class="section-label mb-8">Related Articles</div>
+    <div
+      id="related-articles"
+      class="grid sm:grid-cols-3 gap-5"
+      data-current-slug="deep-sea-frontier-unmapped-wilderness"
+    >
+<!-- SEO-RELATED-LINKS:START -->
+<a class="related-static-link" href="/articles/memory-illusion-reconstructing-the-past/"><span>Science</span><strong>The Memory Illusion: Why Your Brain Rewrites the Past Every Time You Remember</strong></a>
+<a class="related-static-link" href="/articles/crispr-gene-editing-next-generation/"><span>Science</span><strong>CRISPR 2.0: The Next Generation of Gene Editing That Could Cure Inherited Disease</strong></a>
+<a class="related-static-link" href="/articles/dark-matter-universe-explained/"><span>Science</span><strong>The Dark Matter Problem: What 95% of the Universe Is Made Of (And Why We Can't See It)</strong></a>
+<!-- SEO-RELATED-LINKS:END -->
+</div>
+  </div>
+</div>
+
+<!-- Footer (simplified on article pages) -->
+<footer class="footer-bg">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <hr class="footer-divider mb-6" />
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a class="flex items-center gap-3" style="text-decoration:none;" href="/">
+        <div class="pg-logo-mark" style="background:rgba(200,151,58,0.12); border:1px solid rgba(200,151,58,0.3); color:var(--accent); width:32px; height:32px; font-size:0.8rem;">PG</div>
+        <span class="footer-logo-text" style="font-size:1.1rem;">Putera Gani</span>
+      </a>
+      <p style="color:rgba(255,255,255,0.3); font-size:0.75rem;">&copy; 2026 Putera Gani. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/related.js"></script>
+</body>
+</html>

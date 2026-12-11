@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Deep-Sea Frontier - Life Without Sunlight - Part 2</title>
+  <meta name="robots" content="index, follow" />
+<style>
+    :root {
+      --ink: #0f0f0f;
+      --paper: #fafaf8;
+      --accent: #c8973a;
+    }
+
+    .climate-lens {
+      background: #fff;
+      border: 1px solid var(--rule, #e8e4de);
+      border-radius: 14px;
+      margin: 2rem 0;
+      padding: 1.2rem;
+    }
+    @media (min-width: 640px) {
+      .climate-lens { padding: 1.4rem 1.65rem; }
+    }
+    .climate-lens-title {
+      color: var(--ink-muted, #6b6860);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+    .climate-lens-row {
+      align-items: flex-start;
+      border-top: 1px solid var(--rule, #e8e4de);
+      display: grid;
+      gap: 0.5rem;
+      grid-template-columns: 96px 1fr;
+      padding: 0.95rem 0;
+    }
+    .climate-lens-row:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+    .climate-lens-label {
+      color: var(--accent);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .climate-lens-row p {
+      color: var(--ink-muted, #6b6860);
+      font-size: 0.88rem;
+      line-height: 1.65;
+      margin: 0 !important;
+    }
+
+    .deep-science-warning {
+      background: linear-gradient(135deg, rgba(15,15,15,0.98), rgba(40,33,22,0.98));
+      border: 1px solid rgba(200,151,58,0.22);
+      border-radius: 14px;
+      margin: 2rem 0;
+      padding: 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .deep-science-warning { padding: 1.45rem 1.75rem; }
+    }
+    .deep-science-warning .deep-science-label {
+      color: var(--accent);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.65rem;
+      text-transform: uppercase;
+    }
+    .deep-science-warning p {
+      color: rgba(255,255,255,0.82);
+      font-size: 0.94rem;
+      line-height: 1.72;
+      margin: 0 !important;
+    }
+    .deep-science-warning strong { color: #fff !important; }
+
+    .biosphere-compare-grid {
+      display: grid;
+      gap: 0.9rem;
+      grid-template-columns: 1fr;
+      margin: 2rem 0;
+    }
+    @media (min-width: 700px) {
+      .biosphere-compare-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .biosphere-compare-card {
+      background: var(--paper);
+      border: 1px solid var(--rule, #e8e4de);
+      border-radius: 12px;
+      padding: 1.1rem;
+    }
+    .biosphere-compare-card h4 {
+      color: var(--ink);
+      font-size: 0.93rem;
+      font-weight: 700;
+      margin: 0 0 0.45rem;
+    }
+    .biosphere-compare-card p {
+      color: var(--ink-muted, #6b6860);
+      font-size: 0.86rem;
+      line-height: 1.62;
+      margin: 0 !important;
+    }
+
+    .mapping-progress {
+      background: rgba(200,151,58,0.08);
+      border: 1px solid rgba(200,151,58,0.24);
+      border-radius: 14px;
+      margin: 2rem 0;
+      padding: 1.15rem;
+    }
+    .mapping-progress-track {
+      background: rgba(15,15,15,0.1);
+      border-radius: 999px;
+      height: 10px;
+      margin: 1rem 0 0.75rem;
+      overflow: hidden;
+    }
+    .mapping-progress-fill {
+      background: linear-gradient(90deg, var(--accent), var(--ink));
+      border-radius: 999px;
+      height: 100%;
+      width: 26%;
+    }
+    .mapping-progress-caption {
+      color: var(--ink-muted, #6b6860);
+      display: flex;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.66rem;
+      justify-content: space-between;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+  </style>
+
+
+<!-- Critical local styles: block first paint to prevent layout shifts -->
+<link rel="stylesheet" href="../../assets/css/tailwind.min.css" />
+<link rel="stylesheet" href="../../assets/css/style.css" />
+<!-- SEO-ENHANCEMENT:START -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-84HWYM68D2"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-84HWYM68D2');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=DM+Sans:wght@400;500;600&amp;family=DM+Mono:wght@500&amp;display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=DM+Sans:wght@400;500;600&amp;family=DM+Mono:wght@500&amp;display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=DM+Sans:wght@400;500;600&amp;family=DM+Mono:wght@500&amp;display=swap" /></noscript>
+<meta name="description" content="For most of the twentieth century, textbooks taught a tidy rule: all complex life on Earth depends on sunlight. Plants and algae capture solar energy…" />
+<meta name="author" content="Putera Buana Gani" />
+<link rel="canonical" href="https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/page-2" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/page-2" />
+<meta property="og:title" content="The Deep-Sea Frontier - Life Without Sunlight - Part 2" />
+<meta property="og:description" content="For most of the twentieth century, textbooks taught a tidy rule: all complex life on Earth depends on sunlight. Plants and algae capture solar energy…" />
+<meta property="og:image" content="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200&q=62&auto=format&fit=crop&h=500" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The Deep-Sea Frontier - Life Without Sunlight - Part 2" />
+<meta name="twitter:description" content="For most of the twentieth century, textbooks taught a tidy rule: all complex life on Earth depends on sunlight. Plants and algae capture solar energy…" />
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200&q=62&auto=format&fit=crop&h=500" />
+<meta property="article:published_time" content="2026-12-11T07:30:00.000Z" />
+<meta property="article:modified_time" content="2026-12-11T07:30:00.000Z" />
+<meta property="article:author" content="https://puteragani.com/about#putera-buana-gani" />
+<meta property="article:section" content="Science" />
+<meta property="article:tag" content="Science" />
+<meta property="article:tag" content="Oceanography" />
+<meta property="article:tag" content="Climate" />
+<meta property="article:tag" content="Biodiversity" />
+<meta property="article:tag" content="Exploration" />
+<meta property="article:tag" content="Deep Sea" />
+<link rel="prev" href="https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/" />
+<link rel="next" href="https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/page-3" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://puteragani.com/#organization",
+      "name": "Putera Gani",
+      "url": "https://puteragani.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://puteragani.com/assets/images/favicon.svg"
+      },
+      "founder": {
+        "@id": "https://puteragani.com/about#putera-buana-gani"
+      },
+      "sameAs": [
+        "https://www.instagram.com/puterabuana",
+        "https://www.linkedin.com/in/puterabuana/"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://puteragani.com/about#putera-buana-gani",
+      "name": "Putera Buana Gani",
+      "alternateName": "Putera Gani",
+      "url": "https://puteragani.com/about",
+      "worksFor": {
+        "@id": "https://puteragani.com/#organization"
+      },
+      "sameAs": [
+        "https://www.instagram.com/puterabuana",
+        "https://www.linkedin.com/in/puterabuana/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://puteragani.com/#website",
+      "url": "https://puteragani.com/",
+      "name": "Putera Gani",
+      "description": "Read independent, in-depth articles from Putera Gani about technology, design, culture, science, health, business, and ideas shaping the future.",
+      "publisher": {
+        "@id": "https://puteragani.com/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/page-2#article",
+      "headline": "The Deep-Sea Frontier - Life Without Sunlight - Part 2",
+      "description": "For most of the twentieth century, textbooks taught a tidy rule: all complex life on Earth depends on sunlight. Plants and algae capture solar energy…",
+      "image": [
+        "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200&q=62&auto=format&fit=crop&h=500"
+      ],
+      "datePublished": "2026-12-11T07:30:00.000Z",
+      "dateModified": "2026-12-11T07:30:00.000Z",
+      "author": {
+        "@id": "https://puteragani.com/about#putera-buana-gani"
+      },
+      "publisher": {
+        "@id": "https://puteragani.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/page-2"
+      },
+      "isPartOf": {
+        "@id": "https://puteragani.com/#website"
+      },
+      "articleSection": "Science",
+      "keywords": "Science, Oceanography, Climate, Biodiversity, Exploration, Deep Sea",
+      "wordCount": 811,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/page-2",
+      "url": "https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/page-2",
+      "name": "The Deep-Sea Frontier - Life Without Sunlight - Part 2",
+      "description": "For most of the twentieth century, textbooks taught a tidy rule: all complex life on Earth depends on sunlight. Plants and algae capture solar energy…",
+      "isPartOf": {
+        "@id": "https://puteragani.com/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200&q=62&auto=format&fit=crop&h=500"
+      },
+      "breadcrumb": {
+        "@id": "https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/page-2#breadcrumb"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://puteragani.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Science",
+          "item": "https://puteragani.com/science"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The Deep-Sea Frontier: Why Earth's Last Unmapped Wilderness Matters More Than Mars – Part 2",
+          "item": "https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/page-2"
+        }
+      ],
+      "@id": "https://puteragani.com/articles/deep-sea-frontier-unmapped-wilderness/page-2#breadcrumb"
+    }
+  ]
+}
+</script>
+<!-- SEO-ENHANCEMENT:END -->
+<!-- Favicon -->
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+</head>
+<body>
+
+<!-- Reading Progress Bar -->
+<div id="reading-progress" style="position:fixed; top:0; left:0; height:2.5px; background:var(--accent); z-index:999; width:0%; transition:width 0.1s linear;"></div>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a class="flex items-center gap-3" style="text-decoration:none;" href="/">
+        <div class="pg-logo-mark">PG</div>
+        <span class="font-display font-semibold text-lg" style="color:var(--ink); letter-spacing:-0.02em;">Putera Gani</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7">
+        <a class="nav-link" style="text-decoration:none;" href="/">Home</a>
+        <a class="nav-link" style="text-decoration:none;" href="/technology">Technology</a>
+        <a class="nav-link" style="text-decoration:none;" href="/design">Design</a>
+        <a class="nav-link" style="text-decoration:none;" href="/culture">Culture</a>
+        <a class="nav-link" style="text-decoration:none;" href="/science">Science</a>
+      </nav>
+      <a class="btn-ghost" style="font-size:0.75rem; padding:0.45rem 1rem;" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        All Articles
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ARTICLE HEADER -->
+<div class="max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-6">
+  <div class="flex flex-wrap items-center gap-3 mb-8">
+    <a class="flex items-center gap-2 text-muted" style="font-size:0.8rem; text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='var(--ink)'" onmouseout="this.style.color='var(--ink-muted)'" href="/">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to Home
+    </a>
+    <span style="width:3px; height:3px; border-radius:50%; background:var(--rule);"></span>
+    <span class="category-badge">Science</span>
+  </div>
+
+  <h1 class="font-display mb-5 leading-tight animate-fade-up" style="font-size: clamp(1.8rem, 4vw, 2.75rem); font-weight:700; letter-spacing:-0.025em; color:var(--ink);">
+    The Deep-Sea Frontier - Life Without Sunlight
+  </h1>
+
+  <div class="flex flex-wrap items-center gap-4 mb-8 animate-fade-up delay-100" style="font-size:0.8125rem; color:var(--ink-muted);">
+    <div class="flex items-center gap-2">
+      <div style="width:32px; height:32px; border-radius:50%; background:var(--ink); color:var(--accent); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:0.75rem; font-weight:700;">P</div>
+      <span style="font-weight:500; color:var(--ink);">Putera Buana Gani</span>
+    </div>
+    <span style="width:3px; height:3px; border-radius:50%; background:var(--rule);"></span>
+    <span>December 11, 2026</span>
+    <span style="width:3px; height:3px; border-radius:50%; background:var(--rule);"></span>
+    <span>3 min read</span>
+    <span style="width:3px; height:3px; border-radius:50%; background:var(--rule);"></span>
+    <div class="flex items-center gap-2">
+      <span style="font-weight:500; color:var(--ink);">Page 2 of 3</span>
+      <div class="page-dots">
+        <div class="page-dot"></div>
+        <div class="page-dot active"></div>
+        <div class="page-dot"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO IMAGE -->
+<div class="max-w-5xl mx-auto px-4 sm:px-6 mb-12 animate-fade-up delay-200">
+  <div style="border-radius:16px; overflow:hidden; position:relative;">
+    <img class="article-header-img"
+         alt="Translucent blue jellyfish drifting in dark deep-sea water"
+         loading="eager" width="1200" height="675" fetchpriority="high" src="https://images.unsplash.com/photo-1508138119323-5452bd81d53d?w=1200&amp;q=80&amp;h=675&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/photo-1508138119323-5452bd81d53d?w=320&amp;q=80&amp;h=180&amp;auto=format&amp;fit=crop 320w, https://images.unsplash.com/photo-1508138119323-5452bd81d53d?w=400&amp;q=80&amp;h=225&amp;auto=format&amp;fit=crop 400w, https://images.unsplash.com/photo-1508138119323-5452bd81d53d?w=480&amp;q=80&amp;h=270&amp;auto=format&amp;fit=crop 480w, https://images.unsplash.com/photo-1508138119323-5452bd81d53d?w=640&amp;q=80&amp;h=360&amp;auto=format&amp;fit=crop 640w, https://images.unsplash.com/photo-1508138119323-5452bd81d53d?w=768&amp;q=80&amp;h=432&amp;auto=format&amp;fit=crop 768w, https://images.unsplash.com/photo-1508138119323-5452bd81d53d?w=960&amp;q=80&amp;h=540&amp;auto=format&amp;fit=crop 960w, https://images.unsplash.com/photo-1508138119323-5452bd81d53d?w=1200&amp;q=80&amp;h=675&amp;auto=format&amp;fit=crop 1200w" sizes="(max-width: 768px) 100vw, 896px" />
+    <div style="position:absolute; bottom:0; left:0; right:0; height:120px; background:linear-gradient(to top, rgba(0,0,0,0.4), transparent);"></div>
+    <div style="position:absolute; bottom:16px; left:20px; font-size:0.7rem; color:rgba(255,255,255,0.6);">
+      Photo: Unsplash / Deep-sea bioluminescence
+    </div>
+  </div>
+</div>
+
+<!-- ARTICLE CONTENT - PAGE 2 -->
+<div class="max-w-4xl mx-auto px-4 sm:px-6 pb-16">
+  <div class="flex flex-col lg:flex-row gap-12">
+
+    <div class="flex-1 min-w-0">
+      <div class="article-body">
+
+        <p>
+          For most of the twentieth century, textbooks taught a tidy rule: all complex life on Earth depends on sunlight. Plants and algae capture solar energy, herbivores eat them, and every food chain traces back to a star ninety-three million miles away. Then in 1977, oceanographers peering out of the submersible <em>Alvin</em> near the Galápagos Rift saw something that broke the textbook open: <strong>dense gardens of giant tube worms, clams, and blind shrimp thriving in pitch darkness around superheated volcanic vents.</strong>
+        </p>
+
+        <p>
+          Nothing down there needed the sun. Instead of photosynthesis, specialized microbes drew chemical energy from hydrogen sulfide and methane pouring out of the Earth's crust. That discovery—chemosynthesis—did more than rewrite marine biology. It reshaped astrobiology, turning icy moons like Europa and Enceladus into serious candidates for extraterrestrial life.
+        </p>
+
+        <div class="deep-science-warning">
+          <div class="deep-science-label">Biological Surprise</div>
+          <p>The deep ocean is not merely a cold storage room for leftovers from the surface. It is an <strong>independent biological laboratory</strong> where life runs on volcanic chemistry, extreme pressure, and slow metabolic clocks measured in centuries.</p>
+        </div>
+
+        <h2>Two Engines of Life on One Planet</h2>
+
+        <p>
+          Even away from volcanic vents, the deep ocean hosts astonishing adaptations. Deep-sea corals grow millimeters per year and can live for more than four thousand years. Greenland sharks drift through Arctic depths for centuries. And across the vast abyssal plains, polymetallic nodules—potato-sized mineral rocks formed over millions of years—provide rare hard surfaces for sponges, anemones, and microbes in an otherwise soft-sediment desert.
+        </p>
+
+        <p>
+          Recent field research has even raised intriguing questions about whether metallic nodules on the dark seafloor can generate trace electrical currents capable of splitting seawater into oxygen—a phenomenon dubbed "dark oxygen" that scientists are still actively testing and debating. Whether confirmed at scale or limited to niche conditions, the debate itself underscores a humbling truth: we still do not know all the basic chemical pathways operating on our own ocean floor.
+        </p>
+
+        <div class="biosphere-compare-grid">
+          <div class="biosphere-compare-card">
+            <h4>Surface Biosphere</h4>
+            <p>Powered by sunlight, rapid seasonal turnover, and photosynthesis. Fast growth cycles allow many disturbed ecosystems to recover within decades.</p>
+          </div>
+          <div class="biosphere-compare-card">
+            <h4>Deep-Sea Biosphere</h4>
+            <p>Powered by marine snow and geothermal chemistry. Slow growth and low temperatures mean physical disturbance can take centuries or millennia to heal.</p>
+          </div>
+        </div>
+
+        <h2>The Quiet Climate Stabilizer</h2>
+
+        <p>
+          Even if you never care about glowing jellyfish or volcanic tube worms, your daily weather depends on the deep ocean. Without the ocean's massive thermal inertia and biological carbon pump, Earth's atmosphere would already be far hotter and far more volatile than it is today.
+        </p>
+
+        <p>
+          When microscopic organisms at the surface die, a steady drizzle of organic debris—known as marine snow—sinks toward the abyss. Meanwhile, migrating twilight-zone animals feed near the surface at night and return to deeper waters by day, actively transporting carbon downward. Once that carbon reaches deep currents and seafloor sediments, it can remain locked away from the atmosphere for centuries to millennia.
+        </p>
+
+        <div class="climate-lens">
+          <div class="climate-lens-title">Three Planetary Functions of the Deep Ocean</div>
+          <div class="climate-lens-row">
+            <div class="climate-lens-label">Heat</div>
+            <p>Oceans absorb more than 90% of the excess heat trapped by greenhouse gases, buffering continents from far sharper temperature swings.</p>
+          </div>
+          <div class="climate-lens-row">
+            <div class="climate-lens-label">Carbon</div>
+            <p>The biological carbon pump and deep circulation currents pull roughly a quarter of human carbon dioxide emissions out of the air.</p>
+          </div>
+          <div class="climate-lens-row">
+            <div class="climate-lens-label">Nutrients</div>
+            <p>Slow deep-water currents recycle nitrogen, phosphorus, and iron across hemispheres before upwelling returns them to fuel coastal fisheries.</p>
+          </div>
+        </div>
+
+        <h2>What We Still Cannot Measure</h2>
+
+        <p>
+          This creates a sobering paradox for climate science. The deep ocean is one of the largest levers in Earth's climate system, yet it is also the least instrumented part of the planet. Autonomous Argo floats and robotic gliders have dramatically expanded our observations over the last two decades, reaching depths of 2,000 meters and increasingly down to 6,000 meters—yet vast stretches of the abyss remain sparsely sampled.
+        </p>
+
+        <p>
+          Understanding how fast deep waters are warming, how oxygen-minimum zones are expanding, and how changes in polar circulation might slow the global ocean conveyor belt requires sustained observation, not occasional expeditions.
+        </p>
+
+        <div class="mapping-progress">
+          <div class="climate-lens-title" style="margin-bottom:0;">Global Seafloor Mapping Progress (Seabed 2030)</div>
+          <div class="mapping-progress-track"><div class="mapping-progress-fill"></div></div>
+          <div class="mapping-progress-caption">
+            <span>~26% High-Resolution Mapped</span>
+            <span>~74% Still Unmapped</span>
+          </div>
+        </div>
+
+        <p>
+          Just as science is finally gaining the robotic tools to read this hidden world, however, a new economic pressure is arriving on the seafloor—forcing humanity to make industrial decisions faster than researchers can finish gathering baseline evidence.
+        </p>
+
+      </div>
+
+      <!-- Pagination Buttons -->
+      <div class="flex items-center justify-between mt-12 pt-8" style="border-top: 1px solid var(--rule);">
+        <a class="btn-ghost" href="/articles/deep-sea-frontier-unmapped-wilderness/">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Previous Page
+        </a>
+
+        <div class="flex items-center gap-4">
+          <div class="page-dots">
+            <div class="page-dot"></div>
+            <div class="page-dot active"></div>
+            <div class="page-dot"></div>
+          </div>
+          <a class="btn-primary" href="/articles/deep-sea-frontier-unmapped-wilderness/page-3">
+            Continue to Page 3
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="hidden lg:block w-64 flex-shrink-0">
+      <div class="sticky" style="top:80px;">
+        <div class="rounded-2xl p-5 mb-5" style="background:#fff; border:1px solid var(--rule);">
+          <div class="text-muted font-mono" style="font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.75rem;">Article Pages</div>
+          <div style="display:flex; flex-direction:column; gap:0.5rem;">
+            <a style="display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; text-decoration:none;" onmouseover="this.style.background='var(--paper-warm)'" onmouseout="this.style.background='transparent'" href="/articles/deep-sea-frontier-unmapped-wilderness/">
+              <span style="font-family:'DM Mono',monospace; font-size:0.7rem; color:var(--ink-muted); font-weight:600;">01</span>
+              <span style="font-size:0.8rem; color:var(--ink-muted);">The Unmapped Abyss</span>
+            </a>
+            <a style="display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; background:var(--accent-pale); border:1px solid rgba(200,151,58,0.25); text-decoration:none;" href="/articles/deep-sea-frontier-unmapped-wilderness/page-2">
+              <span style="font-family:'DM Mono',monospace; font-size:0.7rem; color:var(--accent); font-weight:600;">02</span>
+              <span style="font-size:0.8rem; font-weight:500; color:var(--ink);">Life Without Sunlight</span>
+            </a>
+            <a style="display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; text-decoration:none;" onmouseover="this.style.background='var(--paper-warm)'" onmouseout="this.style.background='transparent'" href="/articles/deep-sea-frontier-unmapped-wilderness/page-3">
+              <span style="font-family:'DM Mono',monospace; font-size:0.7rem; color:var(--ink-muted); font-weight:600;">03</span>
+              <span style="font-size:0.8rem; color:var(--ink-muted);">Mining &amp; Stewardship</span>
+            </a>
+          </div>
+        </div>
+        <div class="rounded-2xl p-5" style="background:#fff; border:1px solid var(--rule);">
+          <div class="text-muted font-mono" style="font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.75rem;">Share</div>
+          <div style="display:flex; gap:8px;">
+            <a href="#" onclick="window.open('https://twitter.com/intent/tweet?url='+encodeURIComponent(window.location.href),'_blank'); return false;" class="social-btn" style="background:var(--paper-warm); border-color:var(--rule);" aria-label="Share on Twitter">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:14px; height:14px; color:var(--ink-soft);"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" onclick="window.open('https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(window.location.href),'_blank'); return false;" class="social-btn" style="background:var(--paper-warm); border-color:var(--rule);" aria-label="Share on LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:14px; height:14px; color:var(--ink-soft);"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- RELATED ARTICLES - dynamic from articles.json -->
+<div style="background: var(--paper-warm); border-top: 1px solid var(--rule);">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-14">
+    <div class="section-label mb-8">Related Articles</div>
+    <div
+      id="related-articles"
+      class="grid sm:grid-cols-3 gap-5"
+      data-current-slug="deep-sea-frontier-unmapped-wilderness"
+    >
+<!-- SEO-RELATED-LINKS:START -->
+<a class="related-static-link" href="/articles/memory-illusion-reconstructing-the-past/"><span>Science</span><strong>The Memory Illusion: Why Your Brain Rewrites the Past Every Time You Remember</strong></a>
+<a class="related-static-link" href="/articles/crispr-gene-editing-next-generation/"><span>Science</span><strong>CRISPR 2.0: The Next Generation of Gene Editing That Could Cure Inherited Disease</strong></a>
+<a class="related-static-link" href="/articles/dark-matter-universe-explained/"><span>Science</span><strong>The Dark Matter Problem: What 95% of the Universe Is Made Of (And Why We Can't See It)</strong></a>
+<!-- SEO-RELATED-LINKS:END -->
+</div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer-bg">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <hr class="footer-divider mb-6" />
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a class="flex items-center gap-3" style="text-decoration:none;" href="/">
+        <div class="pg-logo-mark" style="background:rgba(200,151,58,0.12); border:1px solid rgba(200,151,58,0.3); color:var(--accent); width:32px; height:32px; font-size:0.8rem;">PG</div>
+        <span class="footer-logo-text" style="font-size:1.1rem;">Putera Gani</span>
+      </a>
+      <p style="color:rgba(255,255,255,0.3); font-size:0.75rem;">&copy; 2026 Putera Gani. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/related.js"></script>
+</body>
+</html>
